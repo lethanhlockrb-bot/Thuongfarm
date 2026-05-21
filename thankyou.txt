@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cảm ơn bạn - Thượng Farm</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root { --green: #1b5e20; --gold: #e6b800; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background: linear-gradient(135deg, #f8f9fa, #e8f5e9); 
+            height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+        }
+        .thankyou-box {
+            background: white;
+            max-width: 600px;
+            margin: 20px;
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+        .success-icon {
+            font-size: 6rem;
+            color: #4caf50;
+            margin-bottom: 20px;
+        }
+        h1 { color: var(--green); margin-bottom: 15px; font-size: 2.5rem; }
+        .order-code {
+            background: #f0f8f0;
+            padding: 12px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            margin: 25px 0;
+            font-weight: bold;
+            color: var(--green);
+            font-size: 1.1rem;
+        }
+        .btn {
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            margin: 10px;
+            font-size: 1.1rem;
+        }
+        .btn-home { background: var(--green); color: white; }
+        .btn-track { background: #ff9800; color: white; }
+    </style>
+</head>
+<body>
+    <div class="thankyou-box">
+        <div class="success-icon">🎉</div>
+        <h1>Cảm ơn bạn đã đặt hàng!</h1>
+        <p style="font-size: 1.25rem; margin: 20px 0 30px;">
+            Đơn hàng của bạn đã được ghi nhận thành công.<br>
+            Chúng tôi sẽ liên hệ xác nhận trong thời gian sớm nhất.
+        </p>
+       
+        <div class="order-code" id="orderCode">
+            Mã đơn hàng: <strong>#HV------</strong>
+        </div>
+
+        <div style="margin: 40px 0;">
+            <a href="index.html" class="btn btn-home">← Về Trang Chủ</a>
+            <a href="track-order.html" class="btn btn-track">📦 Theo dõi đơn hàng</a>
+        </div>
+
+        <p style="color: #666; margin-top: 30px;">
+            Cảm ơn bạn đã tin tưởng <strong>Thượng Farm</strong> ❤️
+        </p>
+    </div>
+
+    <script>
+        // Tạo mã đơn hàng ngẫu nhiên
+        function generateOrderCode() {
+            const random = Math.floor(100000 + Math.random() * 900000);
+            document.getElementById('orderCode').innerHTML = 
+                `Mã đơn hàng: <strong>#HV${random}</strong>`;
+        }
+
+        // Chạy khi trang load
+        window.onload = generateOrderCode;
+    </script>
+</body>
+</html>

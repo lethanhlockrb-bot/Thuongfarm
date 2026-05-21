@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thượng Farm - Nông Sản Sạch Tây Nguyên</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root { --green: #1b5e20; --gold: #e6b800; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f8f9f9; }
+
+        header { background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        .header-container { max-width: 1200px; margin: 0 auto; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .logo img { height: 70px; }
+
+        .hero { 
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('bground1.jpg') center/cover; 
+            height: 65vh; display: flex; align-items: center; justify-content: center; 
+            text-align: center; color: white; 
+        }
+
+        .products-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 25px; 
+            max-width: 1200px; 
+            margin: 40px auto; 
+            padding: 0 20px; 
+        }
+
+        /* FOOTER */
+        footer {
+            background: #1a1a1a;
+            color: #ddd;
+            padding: 60px 20px 30px;
+        }
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        .footer-col h3 {
+            color: white;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 10px;
+        }
+        .footer-col a {
+            color: #ddd;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .footer-col a:hover { color: var(--gold); }
+
+        .newsletter input {
+            padding: 12px;
+            width: 100%;
+            border: none;
+            border-radius: 8px 0 0 8px;
+        }
+        .newsletter button {
+            padding: 12px 20px;
+            background: var(--green);
+            color: white;
+            border: none;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .social-icons a {
+            color: #ddd;
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo"><img src="logo2.jfif" alt="Thượng Farm"></div>
+            <div class="cart-icon" onclick="window.location.href='cart.html'">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div>
+            <h1 style="font-size: 3.6rem;">Thượng Farm</h1>
+            <p style="font-size: 1.5rem;">Nông sản sạch Tây Nguyên</p>
+        </div>
+    </section>
+
+    <!-- SẢN PHẨM -->
+    <section style="padding: 60px 60px; background:white;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 style="text-align:center; margin-bottom:30px; color:var(--green);">Sản Phẩm Nổi Bật</h2>
+            <div id="productList" class="products-grid"></div>
+        </div>
+    </section>
+<script>
+        const products = [
+            {id:1, name:"Cà Phê Thượng Hạng", price:320000, unit:"1000g", img:"cafethuong.jfif"},
+            {id:2, name:"Gạo ST25 Đắk Lắk", price:175000, unit:"5kg", img:"gaost25.jfif"},
+            {id:3, name:"Hạt Mắc Ca Thượng Hạng", price:210000, unit:"500g", img:"hatmaccathuong.jfif"},
+            {id:4, name:"Mật Ong Thượng Hạng", price:220000, unit:"500ml", img:"matongthuong.jfif"}
+        ];
+
+        function renderProducts() {
+            document.getElementById('productList').innerHTML = products.map(p => `
+                <div class="product-card">
+                    <img src="${p.img}" alt="${p.name}">
+                    <div class="product-info">
+                        <h3>${p.name}</h3>
+                        <p class="price">${p.price.toLocaleString('vi-VN')} đ <small>/${p.unit}</small></p>
+                        <a href="product-detail.html?id=${p.id}" 
+                           style="background:var(--green); color:white; padding:12px 30px; text-decoration:none; border-radius:50px; display:inline-block;">
+                            Xem chi tiết
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        renderProducts();
+    </script>
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <!-- LIÊN HỆ -->
+            <div class="footer-col">
+                <h3>LIÊN HỆ</h3>
+                <p>Địa chỉ: 114 Y Ngông, P. Tân Tiến, Tp. Buôn Ma Thuột, Đắk Lắk</p>
+                <p><strong>Hotline:</strong> 0913.077.245</p>
+                <p><strong>Email:</strong> info@thuongfarm.vn</p>
+            </div>
+
+            <!-- HỖ TRỢ KHÁCH HÀNG -->
+            <div class="footer-col">
+                <h3>Hỗ trợ khách hàng</h3>
+                <a href="#">Giới thiệu về Thượng Farm</a>
+                <a href="#">Hình thức thanh toán</a>
+                <a href="#">Hướng dẫn đặt hàng</a>
+                <a href="#">Chính sách đổi trả</a>
+                <a href="#">Quy định sử dụng</a>
+            </div>
+
+            <!-- ĐĂNG KÝ ƯU ĐÃI -->
+            <div class="footer-col">
+                <h3>Đăng ký nhận ưu đãi</h3>
+                <div class="newsletter">
+                    <input type="email" placeholder="Nhập email của bạn">
+                    <button>Đăng ký</button>
+                </div>
+                <div style="margin-top:25px;" class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="copyright">
+            Copyright © 2026 Thượng Farm. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Code sản phẩm (giữ nguyên)
+        const products = [ /* ... như trước */ ];
+        // renderProducts();
+    </script>
+</body>
+</html>

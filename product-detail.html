@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Chi tiết sản phẩm - Thượng Farm</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root { --green: #1b5e20; --gold: #e6b800; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f8f9f9; }
+        .container { max-width: 1100px; margin: 30px auto; padding: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .product-image img { width: 100%; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.15); }
+        .btn { padding: 15px; border-radius: 50px; font-weight: bold; cursor: pointer; border: none; width: 100%; margin: 8px 0; }
+        .btn-gold { background: var(--gold); color: #1b5e20; }
+        .btn-green { background: var(--green); color: white; }
+    </style>
+</head>
+<body>
+
+    <div style="background:white; padding:15px; box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+        <a href="index.html" style="margin:20px; color:var(--green); text-decoration:none;">← Về Trang Chủ</a>
+    </div>
+
+    <div class="container" id="productContent"></div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const id = parseInt(urlParams.get('id'));
+
+        const products = {
+            1: { 
+                name: "Cà Phê Thượng", 
+                price: 260000, 
+                unit: "500g", 
+                img: "cafethuong.jfif", 
+                desc: "Cà phê đặc sản Đắk Lắk chế biến Thượng Farm cao cấp. Hương thơm nồng, vị đậm đà, hậu ngọt sâu.", 
+                origin: "Buôn Ma Thuột, Đắk Lắk" 
+            },
+            2: { 
+                name: "Gạo ST25 Đắk Lắk", 
+                price: 175000, 
+                unit: "5kg", 
+                img: "gaost25.jfif", 
+                desc: "Giống gạo ngon nhất thế giới trồng trên đất bazan Đắk Lắk. Hạt dài, cơm dẻo thơm.", 
+                origin: "Đắk Lắk" 
+            },
+            3: { 
+                name: "Hạt Mắc Ca Thượng", 
+                price: 210000, 
+                unit: "500g", 
+                img: "hatmaccathuong.jfif", 
+                desc: "Hạt mắc ca loại 1 rang bơ giòn tan, ngậy béo, giàu dinh dưỡng từ cao nguyên.", 
+                origin: "Đắk Lắk" 
+            },
+            4: { 
+                name: "Mật Ong Thượng Hạng", 
+                price: 220000, 
+                unit: "500ml", 
+                img: "matongthuong.jfif", 
+                desc: "Mật ong hoa cà phê nguyên chất, sánh mịn, giàu dinh dưỡng từ rừng Tây Nguyên.", 
+                origin: "Đắk Lắk" 
+            }
+        };
+
+        const p = products[id] || products[1];
+
+        document.getElementById('pageTitle').textContent = p.name + " - Thượng Farm";
+
+        document.getElementById('productContent').innerHTML = `
+            <div class="product-image">
+                <img src="${p.img}" alt="${p.name}">
+            </div>
+            <div>
+                <h1 style="color:var(--green);">${p.name}</h1>
+                <p style="font-size:2rem; color:#d32f2f; font-weight:bold; margin:20px 0;">
+                    ${p.price.toLocaleString('vi-VN')} đ <small>/${p.unit}</small>
+                </p>
+                <p><strong>Xuất xứ:</strong> ${p.origin}</p>
+                <p style="margin:25px 0; line-height:1.8;">${p.desc}</p>
+                
+                <button class="btn btn-gold" onclick="addToCart(${id})">🛒 Thêm vào giỏ hàng</button>
+                <button class="btn btn-green" onclick="buyNow(${id})">Mua ngay</button>
+            </div>
+        `;
+
+        function addToCart(id) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const product = products[id];
+            const exist = cart.find(item => item.id === id);
+            if (exist) exist.quantity += 1;
+            else cart.push({ ...product, id: id, quantity: 1 });
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert(`✅ Đã thêm ${product.name} vào giỏ hàng!`);
+        }
+
+        function buyNow(id) {
+            addToCart(id);
+            window.location.href = 'cart.html';
+        }
+    </script>
+</body>
+</html>

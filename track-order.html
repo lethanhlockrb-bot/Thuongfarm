@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theo Dõi Đơn Hàng - Thượng Farm</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root { --green: #1b5e20; --gold: #e6b800; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f8f9f9; color: #333; }
+
+        .container { max-width: 700px; margin: 40px auto; padding: 20px; }
+        .track-box { 
+            background: white; 
+            border-radius: 16px; 
+            padding: 40px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+        }
+
+        .input-group {
+            display: flex;
+            margin-bottom: 30px;
+        }
+        .input-group input {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 50px 0 0 50px;
+            font-size: 1.1rem;
+        }
+        .input-group button {
+            padding: 0 35px;
+            background: var(--green);
+            color: white;
+            border: none;
+            border-radius: 0 50px 50px 0;
+            cursor: pointer;
+        }
+
+        .status-step {
+            display: flex;
+            justify-content: space-between;
+            margin: 50px 0;
+            position: relative;
+        }
+        .step {
+            text-align: center;
+            flex: 1;
+        }
+        .step-icon {
+            width: 55px;
+            height: 55px;
+            background: #f0f0f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-size: 1.6rem;
+            transition: 0.3s;
+        }
+        .step.active .step-icon {
+            background: var(--green);
+            color: white;
+            transform: scale(1.1);
+        }
+        .step-line {
+            position: absolute;
+            top: 27px;
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            background: #ddd;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="index.html" style="color:var(--green); text-decoration:none; margin-bottom:20px; display:inline-block;">← Về Trang Chủ</a>
+        
+        <div class="track-box">
+            <h1 style="text-align:center; color:var(--green);">📦 Theo Dõi Đơn Hàng</h1>
+            <p style="text-align:center; margin:15px 0 30px; color:#555;">Nhập mã đơn hàng để xem trạng thái vận chuyển</p>
+
+            <div class="input-group">
+                <input type="text" id="orderCode" placeholder="Nhập mã đơn hàng (ví dụ: HV123456)" />
+                <button onclick="trackOrder()">Tra cứu</button>
+            </div>
+
+            <div id="orderResult" style="display:none;">
+                <h3 id="orderTitle" style="text-align:center;"></h3>
+                <p id="customerInfo" style="text-align:center; margin:10px 0;"></p>
+
+                <div class="status-step">
+                    <div class="step-line"></div>
+                    <div class="step active" id="step1"><div class="step-icon">📝</div><small>Đã xác nhận</small></div>
+                    <div class="step" id="step2"><div class="step-icon">🛠️</div><small>Đang chuẩn bị</small></div>
+                    <div class="step" id="step3"><div class="step-icon">🚚</div><small>Đang giao</small></div>
+                    <div class="step" id="step4"><div class="step-icon">✅</div><small>Hoàn thành</small></div>
+                </div>
+
+                <div style="background:#f0f8f0; padding:25px; border-radius:12px; margin-top:30px; text-align:left;">
+                    <strong>Thời gian dự kiến giao hàng:</strong> <span id="deliveryTime">2-3 ngày làm việc</span><br><br>
+                    <strong>Ghi chú:</strong> <span id="note">Cảm ơn quý khách đã tin tưởng Thượng Farm!</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function trackOrder() {
+            const code = document.getElementById('orderCode').value.trim();
+            const result = document.getElementById('orderResult');
+
+            if (!code) {
+                alert("Vui lòng nhập mã đơn hàng!");
+                return;
+            }
+
+            result.style.display = 'block';
+            document.getElementById('orderTitle').innerHTML = `Đơn hàng <strong>#${code}</strong>`;
+            document.getElementById('customerInfo').innerHTML = `Khách hàng: Nguyễn Văn A<br>SĐT: 09xx xxx xxx<br>Địa chỉ: Buôn Ma Thuột, Đắk Lắk`;
+
+            // Giả lập trạng thái đơn hàng
+            document.getElementById('step1').classList.add('active');
+            document.getElementById('step2').classList.add('active');
+            document.getElementById('step3').classList.add('active');
+        }
+    </script>
+</body>
+</html>
